@@ -65,7 +65,10 @@ async function fromOpenErApi(base: string): Promise<RatesPayload> {
  * Throws only when every provider fails.
  */
 export async function fetchRates(base = "USD"): Promise<RatesPayload> {
-  const normalizedBase = base.trim().toUpperCase();
+  const normalizedBase = base.trim().toUpperCase() || "USD";
+  if (!/^[A-Z]{3}$/.test(normalizedBase)) {
+    throw new Error("Invalid base currency code");
+  }
   const key = process.env.FX_API_KEY?.trim();
   const errors: string[] = [];
 

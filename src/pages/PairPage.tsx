@@ -1,4 +1,4 @@
-import { useParams, useSearchParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import Container from "@/components/layout/Container";
 import { Converter } from "@/components/converter";
 import Card from "@/components/ui/Card";
@@ -17,23 +17,24 @@ export default function PairPage() {
     return <NotFoundPage />;
   }
 
-  // Prefer metadata-seeded units for the heading; the converter resolves against
-  // whatever units are actually available (e.g. live currency rates).
   const knownFrom = category.units.find((unit) => getUnitSlug(unit) === pair.from);
   const knownTo = category.units.find((unit) => getUnitSlug(unit) === pair.to);
-  const fromLabel = (knownFrom?.symbol ?? pair.from).toUpperCase();
-  const toLabel = (knownTo?.symbol ?? pair.to).toUpperCase();
-
+  const fromLabel = knownFrom?.name ?? pair.from.toUpperCase();
+  const toLabel = knownTo?.name ?? pair.to.toUpperCase();
   const initialValue = parseValueParam(searchParams.get("value"));
 
   return (
     <Container className="flex flex-col gap-6">
       <header>
-        <h1 className="text-2xl font-bold tracking-tight">
-          {fromLabel} to {toLabel} converter
+        <Link to={`/${category.id}`} className="text-sm font-medium text-[var(--ink-muted)] hover:text-[var(--brand)]">
+          ← {category.name}
+        </Link>
+        <p className="mt-3 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--brand)]">Conversion</p>
+        <h1 className="mt-1 text-3xl font-bold tracking-tight text-[var(--ink)]">
+          {fromLabel} to {toLabel}
         </h1>
-        <p className="mt-1 text-sm text-gray-600">
-          Convert {knownFrom?.name ?? fromLabel} to {knownTo?.name ?? toLabel}.
+        <p className="mt-2 text-sm text-[var(--ink-muted)]">
+          Convert {fromLabel} ({knownFrom?.symbol ?? pair.from}) to {toLabel} ({knownTo?.symbol ?? pair.to}) instantly.
         </p>
       </header>
 
@@ -44,11 +45,9 @@ export default function PairPage() {
         initialValue={initialValue}
       />
 
-      <Card className="text-sm text-gray-600">
-        <p>
-          Enter an amount above to convert it live. This page converts{" "}
-          <span className="font-medium text-gray-900">{fromLabel}</span> to{" "}
-          <span className="font-medium text-gray-900">{toLabel}</span>.
+      <Card className="bg-[var(--surface-muted)]">
+        <p className="text-sm text-[var(--ink-muted)]">
+          <span className="font-medium text-[var(--ink)]">Tip:</span> change the number, swap units, or use “Show all units” to compare against every {category.name.toLowerCase()} unit.
         </p>
       </Card>
     </Container>

@@ -15,19 +15,24 @@ export default function Select({
   const generatedId = useId();
   const selectId = id ?? generatedId;
   return (
-    <div className="flex flex-col gap-1">
+    <div className="flex flex-col gap-1.5">
       {label && (
-        <label htmlFor={selectId} className="text-xs font-medium text-gray-500">
+        <label htmlFor={selectId} className="text-sm font-medium text-[var(--ink)]">
           {label}
         </label>
       )}
-      <select
-        id={selectId}
-        className={`rounded-lg bg-gray-100 px-2 py-2 text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-blue-500 disabled:opacity-60 ${className}`}
-        {...rest}
-      >
-        {children}
-      </select>
+      <div className="relative">
+        <select
+          id={selectId}
+          className={`w-full appearance-none rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3 py-3 pr-9 text-sm font-medium text-[var(--ink)] outline-none transition-colors focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--ring)] disabled:opacity-60 ${className}`}
+          {...rest}
+        >
+          {children}
+        </select>
+        <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[var(--ink-faint)]">
+          ▾
+        </span>
+      </div>
     </div>
   );
 }

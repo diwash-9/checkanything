@@ -25,16 +25,17 @@ export interface ConversionController {
   swap: () => void;
   result: number | null;
   resultText: string;
-  /** e.g. "1 USD = 133.45 NPR", or null when not applicable. */
+  precision: number;
+  setPrecision: (value: number) => void;
+  factors?: ReadonlyMap<UnitId, number>;
+  setBaseCurrency: (base: string) => void;
   rateHint: string | null;
-  /** Currency metadata (status/timestamps), or null for static categories. */
   currency: Pick<
     CurrencyRatesState,
-    "status" | "fetchedAt" | "source" | "cached" | "error"
+    "status" | "fetchedAt" | "source" | "cached" | "error" | "base"
   > | null;
 }
 
-/** Parse a user-entered amount string into a number, tolerating commas. */
 export function parseAmount(input: string): number | null {
   const trimmed = input.trim();
   if (trimmed === "") return null;
@@ -42,7 +43,6 @@ export function parseAmount(input: string): number | null {
   return Number.isFinite(value) ? value : null;
 }
 
-/** Resolve which unit a side should show given user selection, URL slug and default. */
 function resolveUnit(
   units: readonly Unit[],
   selectedId: UnitId | null,
@@ -65,11 +65,6 @@ function resolveUnit(
   return units[0] ?? null;
 }
 
-/**
- * Drives a single converter instance: unit resolution, live conversion, swap and
- * currency-rate metadata. The URL is the source of truth for slugs/defaults; the
- * live amount and manual selections are component state.
- */
 export function useConversion({
   category,
   initialFromSlug,
@@ -77,7 +72,8 @@ export function useConversion({
   initialValue,
 }: UseConversionOptions): ConversionController {
   const isCurrency = category.dynamic === "currency";
-  const currencyRates = useCurrencyRates(isCurrency);
+  const [baseCurrency, setBaseCurrency] = useState("USD");
+  const currencyRates = useCurrencyRates(isCurrency, baseCurrency);
 
   const units = isCurrency ? currencyRates.units : category.units;
   const factors = isCurrency ? currencyRates.factors : undefined;
@@ -87,6 +83,7 @@ export function useConversion({
   );
   const [selectedFrom, setSelectedFrom] = useState<UnitId | null>(null);
   const [selectedTo, setSelectedTo] = useState<UnitId | null>(null);
+  const [precision, setPrecision] = useState(10);
 
   const fromUnit = useMemo(
     () => resolveUnit(units, selectedFrom, initialFromSlug, category.defaults?.from),
@@ -106,16 +103,19 @@ export function useConversion({
   }, [fromUnit, toUnit, numericAmount, factors]);
 
   const resultText = useMemo(
-    () => (result != null && toUnit ? formatValue(result, toUnit) : ""),
-    [result, toUnit],
+    () =>
+      result != null && toUnit
+        ? formatValue(result, toUnit, { maximumSignificantDigits: precision })
+        : "",
+    [result, toUnit, precision],
   );
 
   const rateHint = useMemo(() => {
     if (fromUnit == null || toUnit == null || fromUnit.id === toUnit.id) return null;
     const rate = convert(1, fromUnit, toUnit, { factors });
     if (!Number.isFinite(rate)) return null;
-    return `1 ${fromUnit.symbol} = ${formatValue(rate, toUnit)} ${toUnit.symbol}`;
-  }, [fromUnit, toUnit, factors]);
+    return `1 ${fromUnit.symbol} = ${formatValue(rate, toUnit, { maximumSignificantDigits: precision })} ${toUnit.symbol}`;
+  }, [fromUnit, toUnit, factors, precision]);
 
   const selectFrom = useCallback((unitId: UnitId) => setSelectedFrom(unitId), []);
   const selectTo = useCallback((unitId: UnitId) => setSelectedTo(unitId), []);
@@ -136,6 +136,7 @@ export function useConversion({
         source: currencyRates.source,
         cached: currencyRates.cached,
         error: currencyRates.error,
+        base: currencyRates.base,
       }
     : null;
 
@@ -151,6 +152,10 @@ export function useConversion({
     swap,
     result,
     resultText,
+    precision,
+    setPrecision,
+    factors,
+    setBaseCurrency,
     rateHint,
     currency,
   };

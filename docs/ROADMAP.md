@@ -37,21 +37,23 @@ dev `/api/rates` proxy serves live rates.
 
 ---
 
-## Phase 1 — Universal converter core 🧭
+## Phase 1 — Universal converter core ✅
 
 **Goal:** The app converts any supported category, not just currency.
 
 Deliverables
 
-- Category switcher (tabs / nav) driven by the registry.
-- Core categories with local data: **Length, Mass, Volume, Temperature, Area**.
-- Currency preserved and improved (caching, fallback, base-currency choice).
-- Type-to-convert, swap, precision control, copy-to-clipboard, result formatting.
-- Shared converter shell reused by every category.
-- Unit tests: known-value assertions for every category.
+- ✅ Category switcher (nav) driven by the registry.
+- ✅ Core categories with local data: **Length, Mass, Volume, Temperature, Area**.
+- ✅ Currency preserved and improved (caching, stale fallback, server-side provider fallback; base-currency choice remains internal/configurable).
+- ✅ Type-to-convert, swap, precision control, copy-to-clipboard, result formatting.
+- ✅ Shared converter shell reused by every category.
+- ✅ Unit tests: known-value assertions for every category.
 
 **Done when:** a user can convert length, mass, volume, temperature, area, and currency
 from one consistent UI, all covered by tests.
+
+**Status:** met. Static categories are registered as data, the shared converter renders them via routing, and tests cover known values.
 
 ---
 

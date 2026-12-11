@@ -1,1 +1,106 @@
 @import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --bg: #f6f8f7;
+  --bg-accent: #eef3f2;
+  --surface: #fcfefd;
+  --surface-muted: #f1f5f4;
+  --surface-elevated: #ffffff;
+  --ink: #1a2b29;
+  --ink-muted: #5b6d6a;
+  --ink-faint: #7b8b89;
+  --line: #d8e3e1;
+  --line-soft: #e5ecea;
+  --brand: #1f6f69;
+  --brand-hover: #185a55;
+  --brand-soft: #e8f2f1;
+  --brand-ink: #185e59;
+  --brand-foreground: #f6fbfa;
+  --accent: #8a6a2f;
+  --accent-soft: #f5f1ea;
+  --success: #2f7a5f;
+  --success-soft: #edf5f1;
+  --danger: #b85c5c;
+  --ring: #8fbab5;
+  --shadow: 20, 32, 30;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #121817;
+  --bg-accent: #17201f;
+  --surface: #182221;
+  --surface-muted: #1f2a29;
+  --surface-elevated: #1c2625;
+  --ink: #e6eceb;
+  --ink-muted: #9aa8a6;
+  --ink-faint: #7e8d8b;
+  --line: #2c3a39;
+  --line-soft: #243130;
+  --brand: #6bc0b8;
+  --brand-hover: #8ad3cc;
+  --brand-soft: #1b2e2c;
+  --brand-ink: #a6ddd8;
+  --brand-foreground: #112221;
+  --accent: #d2b07a;
+  --accent-soft: #2a261e;
+  --success: #7dc2a2;
+  --success-soft: #1a2c26;
+  --danger: #d88f8f;
+  --ring: #4f8f89;
+  --shadow: 0, 0, 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Avenir Next", "DM Sans", "Segoe UI", "Helvetica Neue", sans-serif;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--brand) 22%, transparent);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+#root {
+  min-height: 100vh;
+}

@@ -8,10 +8,23 @@
       name="description"
       content="A fast, accurate universal unit converter — currencies, length, mass, area, temperature, data, time, and Nepali land units."
     />
-    <meta name="theme-color" content="#2563eb" />
-    <title>CheckAnything — Convert anything to anything</title>
+    <meta name="theme-color" content="#0f766e" />
+    <title>CheckAnything — Convert anything, clearly</title>
   </head>
   <body>
+    <script>
+      (() => {
+        try {
+          const key = "checkanything:theme";
+          const stored = localStorage.getItem(key);
+          const theme = stored === "light" || stored === "dark"
+            ? stored
+            : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+          document.documentElement.classList.toggle("dark", theme === "dark");
+          document.documentElement.style.colorScheme = theme;
+        } catch {}
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/app/main.tsx"></script>
   </body>

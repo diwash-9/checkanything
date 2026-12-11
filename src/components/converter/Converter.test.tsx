@@ -1,5 +1,6 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { currencyCategory } from "@/domain/units/categories/currency";
 import Converter from "./Converter";
@@ -22,6 +23,10 @@ function mockRatesResponse() {
   );
 }
 
+function renderConverter(ui: React.ReactElement) {
+  return render(<MemoryRouter>{ui}</MemoryRouter>);
+}
+
 describe("Converter (currency path)", () => {
   beforeEach(() => {
     localStorage.clear();
@@ -34,7 +39,7 @@ describe("Converter (currency path)", () => {
   });
 
   it("converts USD to NPR live as rates load", async () => {
-    render(<Converter category={currencyCategory} initialValue={100} />);
+    renderConverter(<Converter category={currencyCategory} initialValue={100} />);
 
     const to = await screen.findByLabelText("To");
     await waitFor(() => expect(to).toHaveValue("13,345.00"));
@@ -42,7 +47,7 @@ describe("Converter (currency path)", () => {
 
   it("recomputes as the amount changes", async () => {
     const user = userEvent.setup();
-    render(<Converter category={currencyCategory} initialValue={1} />);
+    renderConverter(<Converter category={currencyCategory} initialValue={1} />);
 
     const from = await screen.findByLabelText("From");
     const to = screen.getByLabelText("To");
@@ -55,7 +60,7 @@ describe("Converter (currency path)", () => {
 
   it("swaps units and carries the result into the input", async () => {
     const user = userEvent.setup();
-    render(<Converter category={currencyCategory} initialValue={100} />);
+    renderConverter(<Converter category={currencyCategory} initialValue={100} />);
 
     const to = await screen.findByLabelText("To");
     await waitFor(() => expect(to).toHaveValue("13,345.00"));
