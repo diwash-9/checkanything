@@ -47,7 +47,7 @@ export default function PairPage() {
 
       <Card className="bg-[var(--surface-muted)]">
         <p className="text-sm text-[var(--ink-muted)]">
-          <span className="font-medium text-[var(--ink)]">Tip:</span> change the number, swap units, or use “Show all units” to compare against every {category.name.toLowerCase()} unit.
+          Change the number, swap units, or use “Show all units” to compare against every {category.name.toLowerCase()} unit.
         </p>
       </Card>
     </Container>

@@ -141,7 +141,7 @@ export default function TemperatureVisualizerTool() {
         </Card>
 
         <Card>
-          <h2 className="text-base font-semibold text-[var(--ink)]">Real-world meaning</h2>
+          <h2 className="text-base font-semibold text-[var(--ink)]">Reference points</h2>
           <p className="mt-1 text-sm text-[var(--ink-muted)]">Where your values sit compared to common reference points.</p>
           <div className="mt-4 overflow-x-auto">
             <table className="w-full text-left text-sm">

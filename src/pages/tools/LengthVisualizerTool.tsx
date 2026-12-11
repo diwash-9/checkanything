@@ -125,7 +125,7 @@ export default function LengthVisualizerTool() {
           </div>
         </Card>
         <Card>
-          <h2 className="text-base font-semibold text-[var(--ink)]">Real-life reference</h2>
+          <h2 className="text-base font-semibold text-[var(--ink)]">Distance references</h2>
           <p className="mt-1 text-sm text-[var(--ink-muted)]">How each length compares to common distances (references are approximate).</p>
           <div className="mt-4 overflow-x-auto">
             <table className="w-full text-left text-sm">

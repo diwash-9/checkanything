@@ -183,7 +183,7 @@ export default function CurrencyVisualizerTool() {
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
-          <h2 className="text-base font-semibold text-[var(--ink)]">What this means</h2>
+          <h2 className="text-base font-semibold text-[var(--ink)]">Comparison</h2>
           <p className="mt-1 text-sm text-[var(--ink-muted)]">Same money value, shown in two currencies. The numbers are different because each currency unit has different value.</p>
           <div className="mt-5 space-y-4">
             {[
@@ -202,7 +202,7 @@ export default function CurrencyVisualizerTool() {
             })}
           </div>
           <div className="mt-4 rounded-xl border border-[var(--line)] bg-[var(--surface-muted)] p-3 text-xs text-[var(--ink-muted)]">
-            <span className="font-medium text-[var(--ink)]">Reading tip:</span> don’t compare bar length as “bigger is better” across currencies. Use the rate: 1 {fromCode} = {rate === null ? "—" : fmt(rate, 4)} {toCode}.
+            Bar lengths show numeric amounts in each currency. Use the exchange rate for value: 1 {fromCode} = {rate === null ? "—" : fmt(rate, 4)} {toCode}.
           </div>
 
           <div className="mt-6 border-t border-[var(--line)] pt-4">

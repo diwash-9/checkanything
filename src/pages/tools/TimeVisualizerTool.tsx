@@ -110,7 +110,7 @@ export default function TimeVisualizerTool() {
           </div>
         </Card>
         <Card>
-          <h2 className="text-base font-semibold text-[var(--ink)]">Real-world reference</h2>
+          <h2 className="text-base font-semibold text-[var(--ink)]">Time references</h2>
           <p className="mt-1 text-sm text-[var(--ink-muted)]">How A and B compare to common time blocks.</p>
           <div className="mt-4 overflow-x-auto">
             <table className="w-full text-left text-sm">

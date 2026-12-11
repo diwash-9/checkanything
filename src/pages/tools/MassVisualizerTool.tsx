@@ -76,7 +76,7 @@ export default function MassVisualizerTool() {
         <Link to="/tools" className="text-sm font-medium text-[var(--ink-muted)] hover:text-[var(--brand)]">← Tools</Link>
         <p className="mt-3 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--brand)]">Visual comparison</p>
         <h1 className="mt-1 text-3xl font-bold tracking-tight text-[var(--ink)]">Weight / mass visualizer</h1>
-        <p className="mt-2 max-w-2xl text-sm text-[var(--ink-muted)]">Compare two weights clearly. Useful for kg vs lb, grams, tons, and everyday items.</p>
+        <p className="mt-2 max-w-2xl text-sm text-[var(--ink-muted)]">Compare two weights. Useful for kg vs lb, grams, tons, and everyday items.</p>
       </header>
 
       <Card>
@@ -118,8 +118,8 @@ export default function MassVisualizerTool() {
           </div>
         </Card>
         <Card>
-          <h2 className="text-base font-semibold text-[var(--ink)]">Real-life reference</h2>
-          <p className="mt-1 text-sm text-[var(--ink-muted)]">Rough everyday equivalents to make the number easier to feel.</p>
+          <h2 className="text-base font-semibold text-[var(--ink)]">Weight references</h2>
+          <p className="mt-1 text-sm text-[var(--ink-muted)]">Approximate everyday weight comparisons.</p>
           <div className="mt-4 overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead className="text-xs uppercase tracking-wide text-[var(--ink-muted)]"><tr className="border-b border-[var(--line)]"><th className="py-2 pr-3 font-semibold">Reference</th><th className="py-2 pr-3 font-semibold">A equals</th><th className="py-2 font-semibold">B equals</th></tr></thead>

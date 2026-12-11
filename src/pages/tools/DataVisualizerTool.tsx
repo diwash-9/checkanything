@@ -53,7 +53,7 @@ export default function DataVisualizerTool() {
         <Link to="/tools" className="text-sm font-medium text-[var(--ink-muted)] hover:text-[var(--brand)]">← Tools</Link>
         <p className="mt-3 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--brand)]">Visual comparison</p>
         <h1 className="mt-1 text-3xl font-bold tracking-tight text-[var(--ink)]">Data storage visualizer</h1>
-        <p className="mt-2 max-w-2xl text-sm text-[var(--ink-muted)]">Compare file/storage sizes clearly. Shows decimal (MB/GB) and binary (MiB/GiB) units accurately.</p>
+        <p className="mt-2 max-w-2xl text-sm text-[var(--ink-muted)]">Compare file/storage sizes. Shows decimal (MB/GB) and binary (MiB/GiB) units.</p>
       </header>
 
       <Card>
@@ -109,7 +109,7 @@ export default function DataVisualizerTool() {
           </div>
         </Card>
         <Card>
-          <h2 className="text-base font-semibold text-[var(--ink)]">Real-world reference</h2>
+          <h2 className="text-base font-semibold text-[var(--ink)]">Size references</h2>
           <p className="mt-1 text-sm text-[var(--ink-muted)]">Rough file-size comparisons (approximate).</p>
           <div className="mt-4 overflow-x-auto">
             <table className="w-full text-left text-sm">

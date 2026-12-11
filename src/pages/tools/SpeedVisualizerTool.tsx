@@ -109,7 +109,7 @@ export default function SpeedVisualizerTool() {
           </div>
         </Card>
         <Card>
-          <h2 className="text-base font-semibold text-[var(--ink)]">Real-world reference</h2>
+          <h2 className="text-base font-semibold text-[var(--ink)]">Speed references</h2>
           <p className="mt-1 text-sm text-[var(--ink-muted)]">How A and B compare to common speeds (references approximate).</p>
           <div className="mt-4 overflow-x-auto">
             <table className="w-full text-left text-sm">

@@ -23,15 +23,15 @@ export default function HomePage() {
     <Container className="flex flex-col gap-8">
       <section className="rounded-3xl border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-8">
         <p className="inline-flex items-center rounded-full border border-[color-mix(in_srgb,var(--brand)_24%,var(--line))] bg-[var(--brand-soft)] px-3 py-1 text-xs font-semibold text-[var(--brand)]">
-          Visual tools for real-life conversions
+          Converters & visual tools
         </p>
         <div className="mt-4 grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-end">
           <div>
             <h1 className="text-4xl font-bold tracking-tight text-[var(--ink)] sm:text-5xl">
-              Understand conversions, <span className="text-[var(--brand)]">not just numbers.</span>
+              Convert and compare <span className="text-[var(--brand)]">units.</span>
             </h1>
             <p className="mt-3 max-w-2xl text-base text-[var(--ink-muted)]">
-              Compare land, volume, and currency with visual tools built for everyday decisions in Nepal and beyond. Accurate factors, clear visuals.
+              Unit converters, Nepal land area tools, and side-by-side visual comparisons.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link to="/tools/land-visualizer" className="inline-flex items-center rounded-xl bg-[var(--brand)] px-4 py-2.5 text-sm font-semibold text-[var(--brand-foreground)] hover:bg-[var(--brand-hover)]">Open land visualizer</Link>
@@ -62,18 +62,17 @@ export default function HomePage() {
       <section id="visualizers">
         <div className="mb-4 flex items-end justify-between gap-3">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--brand)]">Main feature</p>
-            <h2 className="mt-1 text-2xl font-bold tracking-tight text-[var(--ink)]">Visual comparison tools</h2>
-            <p className="mt-1 text-sm text-[var(--ink-muted)]">See the difference, don’t guess it. Built to be accurate and easy to understand.</p>
+            <h2 className="text-2xl font-bold tracking-tight text-[var(--ink)]">Visual comparisons</h2>
+            <p className="mt-1 text-sm text-[var(--ink-muted)]">Compare two units side by side.</p>
           </div>
           <Link to="/tools" className="text-sm font-semibold text-[var(--brand)] hover:underline">See all →</Link>
         </div>
         <div className="grid gap-4 lg:grid-cols-3">
           {[
-            { to: "/tools/land-visualizer", name: "Land size visualizer", desc: "Compare bigha, ropani, aana, kattha and see real area difference.", icon: "▣", points: ["Sourced Nepal land factors", "Scaled plot comparison", "Real-life references"] },
+            { to: "/tools/land-visualizer", name: "Land size visualizer", desc: "Compare bigha, ropani, aana, kattha and see real area difference.", icon: "▣", points: ["Sourced Nepal land factors", "Area-scaled plot", "Common area references"] },
             { to: "/tools/volume-visualizer", name: "Tank / volume visualizer", desc: "Compare liters and see how full a tank or container would be.", icon: "◔", points: ["Same-scale tank fill", "Container counts", "Common volume units"] },
             { to: "/tools/currency-visualizer", name: "Currency visualizer", desc: "Compare money across currencies with clear visual breakdowns.", icon: "¤", points: ["Live/cached rates", "Side-by-side comparison", "Cash note model"] },
-            { to: "/tools/length-visualizer", name: "Length visualizer", desc: "Compare km, miles, meters and feet with clear distance bars.", icon: "↔", points: ["Sourced SI/NIST factors", "Same-scale bars", "Real-life references"] },
+            { to: "/tools/length-visualizer", name: "Length visualizer", desc: "Compare km, miles, meters and feet with clear distance bars.", icon: "↔", points: ["Sourced SI/NIST factors", "Same-scale bars", "Common distance references"] },
             { to: "/tools/weight-visualizer", name: "Weight visualizer", desc: "Compare kg, lb, grams and understand everyday weight.", icon: "⚖", points: ["Sourced SI/NIST factors", "Side-by-side weight", "Everyday object refs"] },
             { to: "/tools/temperature-visualizer", name: "Temperature visualizer", desc: "See where °C/°F/K values sit on a real temperature scale.", icon: "°", points: ["Exact formulas", "Freezing/boiling markers", "A/B comparison"] },
             { to: "/tools/speed-visualizer", name: "Speed visualizer", desc: "Compare km/h, mph and knots with real-world speed references.", icon: "➤", points: ["Sourced SI/NIST factors", "Same-scale comparison", "Walking/car/jet refs"] },
@@ -109,16 +108,16 @@ export default function HomePage() {
           </div>
           <div className="flex flex-col gap-4">
             <Card>
-              <h2 className="text-base font-semibold text-[var(--ink)]">Why this is useful</h2>
+              <h2 className="text-base font-semibold text-[var(--ink)]">Notes</h2>
               <ul className="mt-3 space-y-3 text-sm text-[var(--ink-muted)]">
-                <li className="flex gap-3"><span className="mt-0.5 text-[var(--brand)]">✓</span><span><span className="font-medium text-[var(--ink)]">Visual first</span> — understand size/volume/money at a glance.</span></li>
-                <li className="flex gap-3"><span className="mt-0.5 text-[var(--brand)]">✓</span><span><span className="font-medium text-[var(--ink)]">Nepal land units</span> — bigha, kattha, dhur, ropani, aana, paisa, daam.</span></li>
-                <li className="flex gap-3"><span className="mt-0.5 text-[var(--brand)]">✓</span><span><span className="font-medium text-[var(--ink)]">Accurate factors</span> — sourced unit definitions and formula-based conversion.</span></li>
+                <li className="flex gap-3"><span className="mt-0.5 text-[var(--brand)]">•</span><span><span className="font-medium text-[var(--ink)]">Nepal land units</span> — bigha, kattha, dhur, ropani, aana, paisa, daam.</span></li>
+                <li className="flex gap-3"><span className="mt-0.5 text-[var(--brand)]">•</span><span><span className="font-medium text-[var(--ink)]">Conversions</span> use sourced unit factors and formulas.</span></li>
+                <li className="flex gap-3"><span className="mt-0.5 text-[var(--brand)]">•</span><span><span className="font-medium text-[var(--ink)]">Currency rates</span> are live when available, with cached fallback.</span></li>
               </ul>
             </Card>
             <Card className="bg-[var(--surface-muted)]">
-              <p className="text-sm font-semibold text-[var(--brand)]">Good to know</p>
-              <p className="mt-2 text-sm text-[var(--ink-muted)]">Land visuals show area proportionally (bigger area = bigger shape). Currency rates are live when available and cached as fallback.</p>
+              <p className="text-sm font-semibold text-[var(--ink)]">About the visuals</p>
+              <p className="mt-2 text-sm text-[var(--ink-muted)]">Land plots are scaled by area. Currency bars compare numeric amounts; use the exchange rate for the actual value.</p>
             </Card>
           </div>
         </section>

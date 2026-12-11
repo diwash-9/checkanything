@@ -28,9 +28,9 @@ describe("HomePage", () => {
       </MemoryRouter>,
     );
 
-    expect(screen.getByRole("heading", { name: /understand conversions,?\s*not just numbers/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /convert and compare units/i })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /open land visualizer/i })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: /visual comparison tools/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /visual comparisons/i })).toBeInTheDocument();
     expect(screen.getByLabelText(/search units/i)).toBeInTheDocument();
     expect(screen.getAllByRole("link", { name: /currency/i }).length).toBeGreaterThan(0);
     expect(screen.getAllByRole("link", { name: /length/i }).length).toBeGreaterThan(0);

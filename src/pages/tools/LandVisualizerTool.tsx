@@ -171,8 +171,8 @@ export default function LandVisualizerTool() {
         </Card>
 
         <Card>
-          <h2 className="text-base font-semibold text-[var(--ink)]">What this means in real life</h2>
-          <p className="mt-1 text-sm text-[var(--ink-muted)]">How many common spaces fit inside each area (approximate references).</p>
+          <h2 className="text-base font-semibold text-[var(--ink)]">Area references</h2>
+          <p className="mt-1 text-sm text-[var(--ink-muted)]">How many common spaces fit inside each area (approximate).</p>
           <div className="mt-4 overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead className="text-xs uppercase tracking-wide text-[var(--ink-muted)]">

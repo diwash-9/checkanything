@@ -117,7 +117,7 @@ export default function VolumeVisualizerTool() {
         <Link to="/tools" className="text-sm font-medium text-[var(--ink-muted)] hover:text-[var(--brand)]">← Tools</Link>
         <p className="mt-3 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--brand)]">Visual comparison</p>
         <h1 className="mt-1 text-3xl font-bold tracking-tight text-[var(--ink)]">Volume / tank visualizer</h1>
-        <p className="mt-2 max-w-2xl text-sm text-[var(--ink-muted)]">Compare two volumes in a way you can picture: tank fill level and how many common containers they fill.</p>
+        <p className="mt-2 max-w-2xl text-sm text-[var(--ink-muted)]">Compare two volumes by tank fill level and container counts.</p>
       </header>
 
       <Card>
@@ -172,8 +172,8 @@ export default function VolumeVisualizerTool() {
         </Card>
 
         <Card>
-          <h2 className="text-base font-semibold text-[var(--ink)]">How many containers is that?</h2>
-          <p className="mt-1 text-sm text-[var(--ink-muted)]">Easy real-life comparison using common container sizes.</p>
+          <h2 className="text-base font-semibold text-[var(--ink)]">Container counts</h2>
+          <p className="mt-1 text-sm text-[var(--ink-muted)]">How many common containers each volume fills (approximate sizes).</p>
           <div className="mt-4 overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead className="text-xs uppercase tracking-wide text-[var(--ink-muted)]">

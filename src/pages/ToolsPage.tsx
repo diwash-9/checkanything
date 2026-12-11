@@ -6,12 +6,12 @@ const visualizers = [
   { to: "/tools/land-visualizer", name: "Land size visualizer", desc: "Compare bigha, ropani, aana, kattha, dhur with real area visuals.", icon: "▣" },
   { to: "/tools/volume-visualizer", name: "Volume / tank visualizer", desc: "Compare liters and see tank fill and container counts.", icon: "◔" },
   { to: "/tools/currency-visualizer", name: "Currency visualizer", desc: "Compare currencies side by side with rate and cash-note visuals.", icon: "¤" },
-  { to: "/tools/length-visualizer", name: "Length visualizer", desc: "Compare km, miles, meters, feet and see distance clearly.", icon: "↔" },
+  { to: "/tools/length-visualizer", name: "Length visualizer", desc: "Compare km, miles, meters, and feet.", icon: "↔" },
   { to: "/tools/weight-visualizer", name: "Weight visualizer", desc: "Compare kg, pounds, grams and everyday object weights.", icon: "⚖" },
   { to: "/tools/temperature-visualizer", name: "Temperature visualizer", desc: "Compare °C/°F/K on a real freezing-to-boiling scale.", icon: "°" },
   { to: "/tools/speed-visualizer", name: "Speed visualizer", desc: "Compare km/h, mph, knots and real-world speeds.", icon: "➤" },
   { to: "/tools/data-visualizer", name: "Data storage visualizer", desc: "Compare MB/GB/MiB/GiB with exact byte-based visuals.", icon: "▤" },
-  { to: "/tools/time-visualizer", name: "Time visualizer", desc: "Compare hours, minutes, days and durations clearly.", icon: "⏱" },
+  { to: "/tools/time-visualizer", name: "Time visualizer", desc: "Compare hours, minutes, days, and durations.", icon: "⏱" },
 ];
 
 const calculators = [
@@ -25,15 +25,13 @@ export default function ToolsPage() {
     <Container className="flex flex-col gap-8">
       <header>
         <Link to="/" className="text-sm font-medium text-[var(--ink-muted)] hover:text-[var(--brand)]">← Home</Link>
-        <p className="mt-3 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--brand)]">Main tools</p>
-        <h1 className="mt-1 text-3xl font-bold tracking-tight text-[var(--ink)]">Visualizers & calculators</h1>
-        <p className="mt-2 max-w-2xl text-sm text-[var(--ink-muted)]">Start with visual comparison tools to understand real size, volume, weight, distance, temperature, and money. Calculators are here for quick everyday math.</p>
+        <h1 className="mt-3 text-3xl font-bold tracking-tight text-[var(--ink)]">Visualizers & calculators</h1>
+        <p className="mt-2 max-w-2xl text-sm text-[var(--ink-muted)]">Compare units visually, or use a quick calculator.</p>
       </header>
 
       <section>
-        <div className="mb-3 flex items-center justify-between gap-3">
-          <h2 className="text-xl font-semibold text-[var(--ink)]">Visual comparison tools</h2>
-          <span className="text-xs text-[var(--ink-muted)]">Recommended</span>
+        <div className="mb-3">
+          <h2 className="text-xl font-semibold text-[var(--ink)]">Visual comparisons</h2>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {visualizers.map((tool) => (
